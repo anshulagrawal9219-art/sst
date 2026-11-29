@@ -265,6 +265,16 @@
   .paid-btn{margin-top:12px;width:100%;box-sizing:border-box;background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px 14px;font-weight:800;font-size:1rem;min-height:50px}
   .paid-btn:hover{background:#0D6B4C}
   .qr-panel p.paid-note{font-size:.78rem;color:var(--muted);margin-top:8px}
+  /* UPI App se seedha payment — app chooser */
+  .upiapp-wrap{display:none;margin-top:12px}
+  .upiapp-wrap.show{display:block}
+  .upiapp-panel{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:14px;padding:14px;text-align:center}
+  .upiapp-amt{font-weight:800;font-size:1.05rem;color:var(--ink)}
+  .upiapp-panel p{font-size:.86rem;font-weight:600;color:var(--ink-2);margin-top:5px;line-height:1.5}
+  .upiapp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .upiapp-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;padding:12px 10px;font-weight:800;font-size:.95rem;color:var(--ink);text-decoration:none;min-height:50px;box-sizing:border-box}
+  .upiapp-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .upiapp-panel p.paid-note{font-size:.78rem;color:var(--muted);margin-top:8px}
   .pay-claimed{display:inline-block;margin-top:8px;background:var(--green-soft);color:var(--green);border:1px solid var(--line-strong);border-radius:99px;padding:4px 11px;font-size:.78rem;font-weight:800;line-height:1.45}
   .pay-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
   .pay-actions .buy-btn{flex:1 1 180px;margin-top:0}
@@ -274,6 +284,26 @@
   .wa-btn:hover{background:#1DA851}
   .wa-btn svg{flex-shrink:0}
   .order-card .wa-btn{margin-top:12px}
+
+  /* Saved Addresses — checkout list + account section */
+  .saved-addr-wrap{margin-top:2px}
+  .addr-list{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+  .addr-card{border:1.5px solid var(--line-strong);border-radius:14px;padding:11px 13px;background:var(--surface);text-align:left}
+  .addr-card.selected{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft);background:var(--surface-2)}
+  .addr-card b{font-size:.98rem}
+  .addr-card .a-phone{font-size:.88rem;font-weight:700;color:var(--muted)}
+  .addr-card .a-lines{font-size:.88rem;font-weight:600;color:var(--ink-2);line-height:1.5;margin-top:3px}
+  .addr-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .addr-act-btn{border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 13px;font-weight:800;font-size:.85rem;min-height:40px}
+  .addr-act-btn.use{background:linear-gradient(120deg,#CFE3FF,#A9C8FF);color:#0B2A6B;border-color:#A9C8FF}
+  .addr-act-btn.del{color:#C93312;border-color:#C93312}
+  .addr-act-btn.del.armed{background:#C93312;color:#fff}
+  .addr-new-btn{margin-top:10px;width:100%;box-sizing:border-box;background:var(--surface);border:1.5px dashed var(--blue);color:var(--blue);border-radius:12px;padding:12px 14px;font-weight:800;font-size:.95rem;min-height:48px}
+  .addr-new-btn:hover{background:var(--blue-soft)}
+  .addr-save-note{margin-top:12px;background:var(--green-soft);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:.88rem;font-weight:700;line-height:1.55;color:var(--ink-2)}
+  .acc-addr-sec{margin-top:18px;border-top:2px dashed var(--line-strong);padding-top:16px;text-align:left}
+  .acc-addr-sec h4{font-size:1.08rem;font-weight:800}
+  .acc-addr-sec>p{font-size:.88rem;font-weight:600;color:var(--ink-2);line-height:1.55;margin-top:5px}
 
   /* My Orders */
   .orders-count{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--blue);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
@@ -756,7 +786,7 @@
       <div class="step">
         <span class="num">2</span>
         <h3>Address form bhariye</h3>
-        <p>Buy Now dabane par address form khulega. Usme apna naam, phone number, poora pata, PIN code (6 ank — iske liye alag box hai) aur landmark bhariye.</p>
+        <p>Buy Now dabane par address form khulega. Usme apna naam, phone number, poora pata, PIN code (6 ank — iske liye alag box hai), state aur landmark bhariye.</p>
       </div>
       <div class="step">
         <span class="num">3</span>
@@ -859,7 +889,7 @@
     <div class="modal-head">
       <div>
         <h3 class="display" id="buyTitle">Buy Now — Apna Address Bharo</h3>
-        <p>Naam, phone number, pura address, PIN code aur landmark bhar do. Uske baad payment mode chuno — Cash on Delivery (COD) ya UPI.</p>
+        <p>Naam, phone number, pura address, PIN code, state aur landmark bhar do. Uske baad payment mode chuno — Cash on Delivery (COD) ya UPI.</p>
       </div>
       <button class="icon-btn" id="buyClose" aria-label="Band karo">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -867,6 +897,12 @@
     </div>
     <div id="buyFormWrap">
       <div class="order-summary" id="buySummary"></div>
+      <div class="saved-addr-wrap" id="savedAddrWrap" style="display:none">
+        <p class="pay-title" style="margin-top:14px">🏠 Mere Saved Address</p>
+        <p class="pay-sub">Ek address chuno — naam, phone, pata, PIN code, state aur landmark form mein apne aap bhar jayega. Badalna ho to form mein hi badal do, ya neeche se naya address bharo.</p>
+        <div class="addr-list" id="savedAddrList"></div>
+        <button type="button" class="addr-new-btn" id="addrNewBtn">＋ Naya Address Bharo</button>
+      </div>
       <form id="buyForm" novalidate>
         <div class="field" id="fName">
           <label for="custName">Aapka Naam *</label>
@@ -888,11 +924,18 @@
           <input id="custPin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Apna 6-digit PIN code — jaise 285123" />
           <p class="err">Incorrect PIN code</p>
         </div>
+        <div class="field" id="fState">
+          <label for="custState">State (Rajya)</label>
+          <select id="custState" autocomplete="address-level1">
+            <option value="">— Apna State chuno —</option>
+          </select>
+        </div>
         <div class="field" id="fLandmark">
           <label for="custLandmark">Landmark (optional)</label>
           <input id="custLandmark" type="text" placeholder="Paas ki pehchan — jaise: Bus stand ke paas" />
           <p style="font-size:.78rem;color:var(--muted);font-weight:600;margin-top:5px">Paas ki pehchan — jaise mandir, school ya bus stand.</p>
         </div>
+        <p class="addr-save-note">✅ Is form mein bhara address tumhare account ke saath <b>save ho jayega</b> — agli baar Buy Now dabane par yahi address apne aap bhara milega, dobara type nahi karna padega.</p>
         <div class="form-actions">
           <button type="submit" class="buy-btn">Aage Badho — Payment Mode Chuno →</button>
         </div>
@@ -912,8 +955,12 @@
           <input type="radio" name="payMode" value="upi" />
           <span style="margin:0"><b>UPI</b><span>UPI se payment karna hai — details neeche dekho.</span></span>
         </label>
+        <label class="pay-card" id="payCardUpiApp">
+          <input type="radio" name="payMode" value="upiapp" />
+          <span style="margin:0"><b>UPI App se Pay Karo</b><span>Apna UPI app chuno — Google Pay, PhonePe, Paytm, BHIM. Wahi app khul jayega, total amount pehle se bhara milega.</span></span>
+        </label>
       </div>
-      <p class="pay-err" id="payErr">Pehle ek payment mode chuno — COD ya UPI.</p>
+      <p class="pay-err" id="payErr">Pehle ek payment mode chuno — COD, UPI ya UPI App.</p>
       <p class="pay-err" id="paySaveErr">❌ Order save nahi ho paya — order abhi confirm NAHI hua hai. Internet connection check karke “Order Confirm Karo” phir dabao.</p>
       <div class="upi-note" id="upiNote">ℹ️ UPI chuna hai: order confirm karne ke liye dukaan tumhe UPI payment details share karegi.</div>
       <div class="qr-wrap" id="qrWrap">
@@ -946,6 +993,21 @@
             <button type="button" class="paid-btn" id="qrPaidBtn259">✅ Maine Payment Kar Diya</button>
             <p class="paid-note">Note: Ye button sirf tumhare batane ke liye hai — payment sach mein aaya hai ya nahi, dukaan apne UPI app mein check karke hi confirm karegi.</p>
           </div>
+        </div>
+      </div>
+      <div class="upiapp-wrap" id="upiAppWrap">
+        <div class="upiapp-panel">
+          <p class="upiapp-amt">Total Payment: <span id="upiAppAmt">₹0</span></p>
+          <p>Apna UPI app dabao — wahi app khul jayega, total amount aur dukaan ka naam pehle se bhara milega. App mein payment confirm karke wapas aao aur neeche wala button dabao.</p>
+          <div class="upiapp-grid">
+            <a class="upiapp-btn" id="upiAppGpay" href="#">Google Pay</a>
+            <a class="upiapp-btn" id="upiAppPhonepe" href="#">PhonePe</a>
+            <a class="upiapp-btn" id="upiAppPaytm" href="#">Paytm</a>
+            <a class="upiapp-btn" id="upiAppAny" href="#">BHIM / Koi Bhi UPI App</a>
+          </div>
+          <button type="button" class="paid-btn" id="upiAppPaidBtn">✅ Maine Payment Kar Diya</button>
+          <p class="paid-note">Note: Ye button sirf tumhare batane ke liye hai — payment sach mein aaya hai ya nahi, dukaan apne UPI app mein check karke hi confirm karegi.</p>
+          <p>Phone par app na khule, ya PC par ho, to upar wala UPI (QR) option use karo — QR hamesha dikhta rahega.</p>
         </div>
       </div>
       <div class="pay-actions">
@@ -996,7 +1058,7 @@
     <div class="modal-head">
       <div>
         <h3 class="display" id="adminTitle">Admin — Saare Orders 🛠️</h3>
-        <p>Website par aaye saare orders yahan dikhte hain — har order ke saath Order ID, customer ka naam, phone number, poora address, PIN code aur landmark. Order deliver ho jaye to “Delivered Karo” dabao — customer ko apne My Orders mein Delivered dikhne lagega.</p>
+        <p>Website par aaye saare orders yahan dikhte hain — har order ke saath Order ID, customer ka naam, phone number, poora address, PIN code, state aur landmark. Order deliver ho jaye to “Delivered Karo” dabao — customer ko apne My Orders mein Delivered dikhne lagega.</p>
       </div>
       <button class="icon-btn" id="adminClose" aria-label="Band karo">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1159,7 +1221,48 @@
         <p id="accPhone">—</p>
         <span class="pay-claimed">✅ Login ho gaya hai</span>
       </div>
-      <p style="font-size:.9rem;font-weight:600;color:var(--ink-2);margin-top:12px;line-height:1.55">Ab Buy Now dabane par tumhara naam aur phone number address form mein <b>pehle se bhara</b> milega. Aur ek baar order complete karne ke baad tumhara <b>poora pata, PIN code aur landmark</b> bhi is account ke saath save ho jayega — agli baar wo bhi pehle se bhara milega, badalna ho to wahin badal sakte ho!</p>
+      <p style="font-size:.9rem;font-weight:600;color:var(--ink-2);margin-top:12px;line-height:1.55">Ab Buy Now dabane par tumhara naam aur phone number address form mein <b>pehle se bhara</b> milega. Aur Buy Now wale form mein bhara <b>poora pata, PIN code, state aur landmark</b> bhi is account ke saath save ho jayega — agli baar wo bhi pehle se bhara milega, badalna ho to wahin badal sakte ho!</p>
+      <div class="acc-addr-sec">
+        <h4>🏠 Mere Saved Address</h4>
+        <p>Ye address sirf tumhe dikhte hain — tumhare account ke saath save hain. Koi address chuno, badlo, delete karo, ya naya address jodo. Buy Now ke time yahi address form mein apne aap bhar jayega.</p>
+        <div class="addr-list" id="accAddrList"></div>
+        <form id="accAddrForm" novalidate>
+          <p class="pay-title" id="accAddrFormTitle" style="margin-top:16px">➕ Naya Address Jodo</p>
+          <div class="field" id="aafName">
+            <label for="accAName">Naam *</label>
+            <input id="accAName" type="text" autocomplete="name" placeholder="Jaise: Rahul Kumar" />
+            <p class="err">Naam bharna zaroori hai.</p>
+          </div>
+          <div class="field" id="aafPhone">
+            <label for="accAPhone">Phone Number *</label>
+            <input id="accAPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number" />
+            <p class="err">Sahi 10-digit mobile number daalo.</p>
+          </div>
+          <div class="field" id="aafAddr">
+            <label for="accAAddr">Pura Address *</label>
+            <textarea id="accAAddr" rows="2" placeholder="Makan no., gali / mohalla, sheher"></textarea>
+            <p class="err">Pura address bharna zaroori hai (kam se kam 10 akshar).</p>
+          </div>
+          <div class="field" id="aafPin">
+            <label for="accAPin">PIN Code *</label>
+            <input id="accAPin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit PIN code — jaise 285123" />
+            <p class="err">Incorrect PIN code</p>
+          </div>
+          <div class="field" id="aafState">
+            <label for="accAState">State (Rajya)</label>
+            <select id="accAState" autocomplete="address-level1">
+              <option value="">— Apna State chuno —</option>
+            </select>
+          </div>
+          <div class="field" id="aafLandmark">
+            <label for="accALandmark">Landmark (optional)</label>
+            <input id="accALandmark" type="text" placeholder="Paas ki pehchan — jaise: Bus stand ke paas" />
+          </div>
+          <button type="submit" class="buy-btn" id="accAddrSaveBtn" style="margin-top:14px">💾 Address Save Karo</button>
+          <button type="button" class="ap-cancel" id="accAddrCancelBtn">✖️ Edit Cancel Karo</button>
+          <p class="ap-msg" id="accAddrMsg"></p>
+        </form>
+      </div>
       <button class="btn btn-primary" id="accOrdersBtn" style="width:100%;margin-top:14px">📦 My Orders Dekho</button>
       <button class="logout-btn" id="logoutBtn">Logout Karo</button>
       <p style="font-size:.8rem;color:var(--muted);font-weight:600;margin-top:10px;text-align:center">Logout karne se account delete nahi hota — usi email, Google, GitHub ya Facebook se phir login ho jayega.</p>
@@ -1802,22 +1905,43 @@ function openBuy(){
   document.getElementById("buyPaymentWrap").style.display = "none";
   document.getElementById("buyDone").style.display = "none";
   document.getElementById("buyModal").classList.add("open");
-  /* Login kiya hai to naam + phone pehle se bhar do */
-  var cu = (typeof currentUser === "function") ? currentUser() : null;
-  if(cu){
-    var cn = document.getElementById("custName");
-    var cp = document.getElementById("custPhone");
-    if(cn && !cn.value.trim()) cn.value = cu.name;
-    if(cp && !cp.value.trim()) cp.value = cu.phone;
-    /* Is account ke saath save hua pata (poora pata, PIN code, landmark) pehle se bhar do.
-       Save pata na ho to address wale box khaali rakho — taaki kisi dusre account ka pata kabhi na dikhe. */
-    var sa = cu.savedAddr || null;
+  /* Login kiya hai to is account ke saved address se poora form pehle se bhar do
+     (naam, phone, poora pata, PIN code, landmark). Saved address na ho to naam/phone
+     account se bharo aur address wale box khaali rakho — dusre account ka pata kabhi nahi dikhta. */
+  buyFormDirty = false;
+  selectedAddrId = null;
+  renderSavedAddrList();
+  var myAddrs = (typeof getMyAddresses === "function") ? getMyAddresses() : [];
+  if(myAddrs.length){
+    fillBuyFormWithAddress(myAddrs[0]);
+  } else {
+    var cu = (typeof currentUser === "function") ? currentUser() : null;
+    if(cu){
+      var cn = document.getElementById("custName");
+      var cp = document.getElementById("custPhone");
+      if(cn) cn.value = cu.name || "";
+      if(cp) cp.value = cu.phone || "";
+    }
     var ca = document.getElementById("custAddr");
     var cpin = document.getElementById("custPin");
+    var cs = document.getElementById("custState");
     var cl = document.getElementById("custLandmark");
-    if(ca) ca.value = sa ? (sa.addr || "") : "";
-    if(cpin) cpin.value = sa ? (sa.pin || "") : "";
-    if(cl) cl.value = sa ? (sa.landmark || "") : "";
+    if(ca) ca.value = "";
+    if(cpin) cpin.value = "";
+    if(cs) cs.value = "";
+    if(cl) cl.value = "";
+  }
+  /* Firebase par is account ka save address ho (dusre phone/browser par bhara hua) to wo bhi le aao —
+     browser wala fail ho to wahan se milega. User ne kuch type kar diya ho to usko nahi chhedege. */
+  if(typeof pullAddressesFromFirebase === "function"){
+    pullAddressesFromFirebase(function(){
+      if(!document.getElementById("buyModal").classList.contains("open")) return;
+      renderSavedAddrList();
+      if(!buyFormDirty && !selectedAddrId){
+        var fresh = getMyAddresses();
+        if(fresh.length) fillBuyFormWithAddress(fresh[0]);
+      }
+    });
   }
   var mc = document.querySelector("#buyModal .modal-card");
   if(mc) mc.scrollTop = 0;
@@ -1831,10 +1955,15 @@ document.getElementById("buyClose").addEventListener("click", closeBuy);
 document.getElementById("buyBack").addEventListener("click", closeBuy);
 document.getElementById("buyDoneClose").addEventListener("click", closeBuy);
 
-["custName","custPhone","custAddr","custPin","custLandmark"].forEach(function(fid){
-  document.getElementById(fid).addEventListener("input", function(){
-    this.closest(".field").classList.remove("invalid");
-  });
+["custName","custPhone","custAddr","custPin","custState","custLandmark"].forEach(function(fid){
+  var fld = document.getElementById(fid);
+  if(!fld) return;
+  var markDirty = function(){
+    buyFormDirty = true;
+    fld.closest(".field").classList.remove("invalid");
+  };
+  fld.addEventListener("input", markDirty);
+  fld.addEventListener("change", markDirty);
 });
 
 var lastOrderText = "";
@@ -1878,6 +2007,7 @@ function fbSaveOrder(order, cb){
     phone: order.phone,
     addr: order.addr,
     pin: order.pin,
+    state: order.state || "",
     landmark: order.landmark || "",
     items: order.items,
     total: order.total,
@@ -1901,9 +2031,11 @@ function refreshPayUI(){
   var mode = selectedPayMode();
   document.getElementById("payCardCod").classList.toggle("selected", mode==="cod");
   document.getElementById("payCardUpi").classList.toggle("selected", mode==="upi");
+  document.getElementById("payCardUpiApp").classList.toggle("selected", mode==="upiapp");
   document.getElementById("upiNote").classList.toggle("show", mode==="upi");
   if(mode) document.getElementById("payErr").classList.remove("show");
   updateQrUI();
+  updateUpiAppUI();
 }
 
 /* ---------- UPI QR — cart ke daam ke hisaab se: ₹299 wale products par ₹299 QR, ₹259 wale par ₹259 QR, dono hon to dono ---------- */
@@ -1996,6 +2128,44 @@ function markPaymentDone(){
 document.getElementById("qrPaidBtn399").addEventListener("click", markPaymentDone);
 document.getElementById("qrPaidBtn299").addEventListener("click", markPaymentDone);
 document.getElementById("qrPaidBtn259").addEventListener("click", markPaymentDone);
+
+/* ---------- UPI App se seedha payment — wahi UPI ID aur payee naam jo ₹259/₹299/₹399 QR mein hai ---------- */
+var UPI_PAYEE_ID = "anshulagrawal9219@okaxis";
+var UPI_PAYEE_NAME = "Anshul Agrawal";
+function upiPayQuery(){
+  var t = cartTotals();
+  return "pa=" + encodeURIComponent(UPI_PAYEE_ID) +
+    "&pn=" + encodeURIComponent(UPI_PAYEE_NAME) +
+    "&am=" + t.total.toFixed(2) + "&cu=INR" +
+    "&tn=" + encodeURIComponent("DRL Mart Order");
+}
+function updateUpiAppUI(){
+  var wrap = document.getElementById("upiAppWrap");
+  if(!wrap) return;
+  var show = selectedPayMode()==="upiapp";
+  wrap.classList.toggle("show", show);
+  if(!show) return;
+  var t = cartTotals();
+  document.getElementById("upiAppAmt").textContent = inr(t.total);
+  var q = upiPayQuery();
+  document.getElementById("upiAppGpay").href = "tez://upi/pay?" + q;
+  document.getElementById("upiAppPhonepe").href = "phonepe://pay?" + q;
+  document.getElementById("upiAppPaytm").href = "paytmmp://pay?" + q;
+  document.getElementById("upiAppAny").href = "upi://pay?" + q;
+}
+/* App se payment ke baad wala "Maine Payment Kar Diya" — QR wale flow jaisa hi:
+   wahi confirm flow, order Firestore mein save, payment-claimed mark. Site payment verify nahi karti. */
+function markAppPaymentDone(){
+  document.getElementById("payConfirmBtn").click();
+  if(!lastPlacedOrder) return;
+  lastPlacedOrder.paymentClaimed = true;
+  lastOrderText = lastOrderText.replace(
+    "Note: Payment UPI app se karna hai — app khulne par payment confirm karke yahin bata do.",
+    "Payment: ✅ UPI app se payment kar diya hai (customer ke batane par — dukaan apne UPI app mein check karke confirm karegi)."
+  );
+  toast("✅ Payment ki jaankari order ke saath save ho jayegi — order confirm hote hi dikh jayegi");
+}
+document.getElementById("upiAppPaidBtn").addEventListener("click", markAppPaymentDone);
 document.querySelectorAll('input[name="payMode"]').forEach(function(r){
   r.addEventListener("change", refreshPayUI);
 });
@@ -2015,6 +2185,7 @@ document.getElementById("buyForm").addEventListener("submit", function(e){
   if(phone.length===11 && phone.charAt(0)==="0") phone = phone.slice(1);
   var addr = document.getElementById("custAddr").value.trim();
   var pin = document.getElementById("custPin").value.replace(/\D/g,"");
+  var state = document.getElementById("custState").value;
   var landmark = document.getElementById("custLandmark").value.trim();
   var okName = name.length>=2;
   var okPhone = /^[6-9]\d{9}$/.test(phone);
@@ -2028,7 +2199,14 @@ document.getElementById("buyForm").addEventListener("submit", function(e){
     toast("Kuch details adhuri hain — laal wale hisse check karo");
     return;
   }
-  pendingOrder = {name:name, phone:phone, addr:addr, pin:pin, landmark:landmark};
+  pendingOrder = {name:name, phone:phone, addr:addr, pin:pin, state:state, landmark:landmark};
+  /* Bhara hua address is account ke saath save kar do — pehle is browser mein (us account ke liye),
+     phir Firebase mein bhi, taaki agli baar form apne aap bhara mile aur dusre phone/browser par bhi mile.
+     Chuna hua saved address edit kiya ho to wahi update hoga, naya bhara ho to naya save hoga. */
+  if(typeof upsertMyAddress === "function"){
+    upsertMyAddress({name:name, phone:phone, addr:addr, pin:pin, state:state, landmark:landmark}, selectedAddrId);
+    renderSavedAddrList();
+  }
   /* Step 2 — payment mode */
   var t = cartTotals();
   var rows = Object.keys(cart).map(function(id){
@@ -2038,6 +2216,7 @@ document.getElementById("buyForm").addEventListener("submit", function(e){
   document.getElementById("buyPaySummary").innerHTML = rows +
     '<div class="os-total"><span>Total</span><span>'+inr(t.total)+'</span></div>';
   var addrHTML = '<b>'+escTxt(name)+'</b> • '+escTxt(phone)+'<br>'+escTxt(addr)+'<br>PIN Code: '+escTxt(pin);
+  if(state) addrHTML += '<br>State: '+escTxt(state);
   if(landmark) addrHTML += '<br>Landmark: '+escTxt(landmark);
   document.getElementById("buyPayAddr").innerHTML = addrHTML;
   document.getElementById("payErr").classList.remove("show");
@@ -2052,11 +2231,11 @@ document.getElementById("payConfirmBtn").addEventListener("click", function(){
   var mode = selectedPayMode();
   if(!mode){
     document.getElementById("payErr").classList.add("show");
-    toast("Pehle payment mode chuno — COD ya UPI");
+    toast("Pehle payment mode chuno — COD, UPI ya UPI App");
     return;
   }
   if(!pendingOrder || orderSaving) return;
-  var payLabel = mode==="cod" ? "Cash on Delivery (COD)" : "UPI";
+  var payLabel = mode==="cod" ? "Cash on Delivery (COD)" : (mode==="upiapp" ? "UPI App" : "UPI");
   var t = cartTotals();
   var lines = ["🛒 DRL MART — MERA ORDER (Buy Now)", "————————————"];
   Object.keys(cart).forEach(function(id){
@@ -2070,9 +2249,11 @@ document.getElementById("payConfirmBtn").addEventListener("click", function(){
   lines.push("Phone: " + pendingOrder.phone);
   lines.push("Address: " + pendingOrder.addr);
   lines.push("PIN Code: " + pendingOrder.pin);
+  if(pendingOrder.state) lines.push("State: " + pendingOrder.state);
   if(pendingOrder.landmark) lines.push("Landmark: " + pendingOrder.landmark);
   lines.push("Payment Mode: " + payLabel);
   if(mode==="upi") lines.push("Note: Dukaan order confirm karne ke liye UPI payment details share karegi.");
+  if(mode==="upiapp") lines.push("Note: Payment UPI app se karna hai — app khulne par payment confirm karke yahin bata do.");
   lastOrderText = lines.join("\n");
   /* Order pehle Firestore mein save hoga — save success ho tabhi confirmation screen dikhega */
   var orderItems = Object.keys(cart).map(function(id){
@@ -2088,6 +2269,7 @@ document.getElementById("payConfirmBtn").addEventListener("click", function(){
     phone: pendingOrder.phone,
     addr: pendingOrder.addr,
     pin: pendingOrder.pin,
+    state: pendingOrder.state || "",
     landmark: pendingOrder.landmark,
     payMode: mode,
     status: "confirmed",
@@ -2119,7 +2301,7 @@ document.getElementById("payConfirmBtn").addEventListener("click", function(){
     /* Order complete — login hai to ye pata (poora pata, PIN code, landmark) is account ke saath save kar do,
        taaki agli baar Buy Now par address form pehle se bhara mile. Bina login ke kuch save nahi hota. */
     if(typeof saveAddressToAccount === "function"){
-      saveAddressToAccount({addr:pendingOrder.addr, pin:pendingOrder.pin, landmark:pendingOrder.landmark, phone:pendingOrder.phone});
+      saveAddressToAccount({name:pendingOrder.name, addr:pendingOrder.addr, pin:pendingOrder.pin, state:pendingOrder.state, landmark:pendingOrder.landmark, phone:pendingOrder.phone});
     }
     showBuyDone(mode);
   });
@@ -2128,11 +2310,19 @@ document.getElementById("payConfirmBtn").addEventListener("click", function(){
 function showBuyDone(mode){
   document.getElementById("buyDoneOrderId").textContent = "🧾 Order ID: " + lastPlacedOrder.id;
   document.getElementById("buyDoneText").textContent = lastOrderText;
-  document.getElementById("buyDonePay").textContent = mode==="cod"
-    ? "💵 Payment Mode: Cash on Delivery (COD) — saaman milne par cash dena hai."
-    : (lastPlacedOrder.paymentClaimed
+  var donePayTxt;
+  if(mode==="cod"){
+    donePayTxt = "💵 Payment Mode: Cash on Delivery (COD) — saaman milne par cash dena hai.";
+  } else if(mode==="upiapp"){
+    donePayTxt = lastPlacedOrder.paymentClaimed
+      ? "📱 Payment Mode: UPI App — tumne bataya hai ki UPI app se payment kar diya hai. Dukaan apne UPI app mein payment check karke confirm karegi."
+      : "📱 Payment Mode: UPI App — UPI app se payment kiya hai to dukaan apne UPI app mein check karke confirm karegi.";
+  } else {
+    donePayTxt = lastPlacedOrder.paymentClaimed
       ? "📱 Payment Mode: UPI — tumne bataya hai ki QR se payment kar diya hai. Dukaan apne UPI app mein payment check karke confirm karegi."
-      : "📱 Payment Mode: UPI — QR se payment kiya hai to dukaan apne UPI app mein check karke confirm karegi.");
+      : "📱 Payment Mode: UPI — QR se payment kiya hai to dukaan apne UPI app mein check karke confirm karegi.";
+  }
+  document.getElementById("buyDonePay").textContent = donePayTxt;
   document.getElementById("buyPaymentWrap").style.display = "none";
   document.getElementById("buyDone").style.display = "block";
   var mc = document.querySelector("#buyModal .modal-card");
@@ -2244,6 +2434,7 @@ function renderOrders(){
       cancelHTML = '<p class="cancel-note">Cancel ka time (24 ghante) khatam ho gaya hai — ab ye order cancel nahi ho sakta.</p>';
     }
     var addrHTML = '<b>' + escTxt(o.name) + '</b> • ' + escTxt(o.phone) + '<br>' + escTxt(o.addr) + '<br>PIN Code: ' + escTxt(o.pin) +
+      (o.state ? '<br>State: ' + escTxt(o.state) : '') +
       (o.landmark ? '<br>Landmark: ' + escTxt(o.landmark) : '');
     var delivered = o.status === "delivered";
     var badgeCls = cancelled ? ' cancelled' : (delivered ? ' delivered' : '');
@@ -2267,7 +2458,7 @@ function renderOrders(){
       '<div class="order-items">' + items + '</div>' +
       '<div class="order-total"><span>Total</span><span>' + inr(o.total) + '</span></div>' +
       '<div class="order-addr">' + addrHTML + '</div>' +
-      '<p class="order-pay">Payment Mode: ' + (o.payMode === "upi" ? 'UPI 📱' : 'Cash on Delivery (COD) 💵') + '</p>' +
+      '<p class="order-pay">Payment Mode: ' + (o.payMode === "upi" ? 'UPI 📱' : (o.payMode === "upiapp" ? 'UPI App 📱' : 'Cash on Delivery (COD) 💵')) + '</p>' +
       (o.paymentClaimed ? '<span class="pay-claimed">💰 Payment done bataya gaya — dukaan UPI app mein check karke confirm karegi</span>' : '') +
       returnHTML +
       cancelHTML +
@@ -2398,6 +2589,7 @@ function adminOrderCard(docId, o){
     '📞 Phone: ' + escTxt(o.phone) + '<br>' +
     '🏠 Address: ' + escTxt(o.addr) + '<br>' +
     'PIN Code: ' + escTxt(o.pin) +
+    (o.state ? '<br>State: ' + escTxt(o.state) : '') +
     (o.landmark ? '<br>Landmark: ' + escTxt(o.landmark) : '');
   return '<div class="order-card">' +
     '<div class="order-top"><span class="order-date">' + fmtOrderDate(o.placedAt || Date.now()) + '</span>' + badge + '</div>' +
@@ -2405,7 +2597,7 @@ function adminOrderCard(docId, o){
     '<div class="order-items">' + items + '</div>' +
     '<div class="order-total"><span>Total</span><span>' + inr(o.total || 0) + '</span></div>' +
     '<div class="order-addr">' + addrHTML + '</div>' +
-    '<p class="order-pay">Payment Mode: ' + (o.payMode === "upi" ? 'UPI 📱' : 'Cash on Delivery (COD) 💵') + '</p>' +
+    '<p class="order-pay">Payment Mode: ' + (o.payMode === "upi" ? 'UPI 📱' : (o.payMode === "upiapp" ? 'UPI App 📱' : 'Cash on Delivery (COD) 💵')) + '</p>' +
     (o.paymentClaimed ? '<span class="pay-claimed">💰 Customer ne UPI payment done bataya hai — apne UPI app mein check karke confirm karo</span>' : '') +
     (o.returnRequested ? '<p class="return-done-note">↩️ Customer ne is order ki return request ki hai — samaan wapas milne par return aage badhao.</p>' : '') +
     ((!delivered && !cancelled) ? '<button class="deliver-btn" data-deliver="' + docId + '">✅ Delivered Karo</button>' : '') +
@@ -3010,22 +3202,357 @@ function setSession(phone){
     else localStorage.removeItem(SESSION_KEY);
   }catch(e){}
 }
-/* Order complete hone par pata (poora pata, PIN code, landmark) login wale account ke saath save karo.
-   Bina login ke kuch save nahi hota; pata sirf usi account ke record mein rehta hai, dusre account ko kabhi nahi dikhta. */
-function saveAddressToAccount(addrObj){
+/* ---------- Saved Addresses — har logged-in customer ke apne address ----------
+   Address pehle is browser mein usi account ke record ke saath save hota hai
+   (drlmart_accounts_v1 ke andar, account ki pehchan/key se bandha hua), aur saath mein
+   Firebase Firestore mein bhi usi user ke document mein save karne ki koshish hoti hai,
+   taaki dusre phone/browser par login karne par wahi address mil jaye. Ek jagah fail ho
+   to dusri jagah se address mil jata hai (dono ko milakar/marge karke rakha jata hai).
+   Bina login ke kuch save nahi hota; address sirf usi account ko dikhta hai jisne save kiya —
+   dusre customer ko kabhi nahi dikhta, kyunki har jagah currentUser() ke account se hi padha jata hai. */
+var selectedAddrId = null;   /* checkout form mein abhi chuna / edit ho raha saved address */
+var buyFormDirty = false;    /* checkout form mein user ne khud kuch type kiya hai ya nahi */
+var accEditingAddrId = null; /* account section ke form mein edit ho raha address */
+
+/* Saare Indian states aur union territories — checkout aur account dono ke State select ke liye */
+var INDIAN_STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
+["custState","accAState"].forEach(function(selId){
+  var sel = document.getElementById(selId);
+  if(!sel) return;
+  INDIAN_STATES.forEach(function(st){
+    var opt = document.createElement("option");
+    opt.value = st;
+    opt.textContent = st;
+    sel.appendChild(opt);
+  });
+});
+
+function genAddrId(){
+  return "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+function readAddressesOf(acc){
+  var list = [];
+  if(acc && Array.isArray(acc.addresses)) list = acc.addresses.slice();
+  /* Purana single savedAddr (pehle wale version se save) ho to use pehle address ki tarah le lo */
+  if(!list.length && acc && acc.savedAddr && (acc.savedAddr.addr || acc.savedAddr.pin)){
+    list = [{id:"legacy1", name:acc.name || "", phone:acc.phone || "", addr:acc.savedAddr.addr || "", pin:acc.savedAddr.pin || "", state:acc.savedAddr.state || "", landmark:acc.savedAddr.landmark || "", updatedAt:0}];
+  }
+  return list.filter(function(a){ return a && (a.addr || a.pin || a.name); });
+}
+function getMyAddresses(){
   var u = currentUser();
-  if(!u || !addrObj) return;
-  var uid = accIdentity(u);
+  if(!u) return [];
+  return readAddressesOf(u);
+}
+function writeMyAddresses(list, skipSync){
+  var u = currentUser();
+  if(!u) return;
+  var key = accIdentity(u);
   var accs = loadAccounts();
   for(var i=0;i<accs.length;i++){
-    if(accIdentity(accs[i])===uid){
-      accs[i].savedAddr = {addr:addrObj.addr || "", pin:addrObj.pin || "", landmark:addrObj.landmark || ""};
-      if(addrObj.phone) accs[i].phone = addrObj.phone;
+    if(accIdentity(accs[i])===key){
+      accs[i].addresses = list;
+      /* Purane prefill hisse ke liye pehla address savedAddr mein bhi rakho */
+      accs[i].savedAddr = list.length ? {addr:list[0].addr || "", pin:list[0].pin || "", state:list[0].state || "", landmark:list[0].landmark || ""} : null;
+      if(list.length && list[0].phone) accs[i].phone = list[0].phone;
       break;
     }
   }
   saveAccounts(accs);
+  if(!skipSync) syncAddressesToFirebase(list);
 }
+function upsertMyAddress(a, existingId){
+  if(!a) return null;
+  var list = getMyAddresses();
+  var now = Date.now();
+  var clean = {name:(a.name || "").trim(), phone:(a.phone || "").trim(), addr:(a.addr || "").trim(), pin:(a.pin || "").trim(), state:(a.state || "").trim(), landmark:(a.landmark || "").trim()};
+  var target = null;
+  if(existingId){
+    for(var i=0;i<list.length;i++){ if(list[i].id===existingId) target = list[i]; }
+  }
+  if(!target){
+    for(var j=0;j<list.length;j++){
+      if(list[j].phone===clean.phone && list[j].addr===clean.addr && list[j].pin===clean.pin) target = list[j];
+    }
+  }
+  if(target){
+    target.name = clean.name; target.phone = clean.phone; target.addr = clean.addr;
+    target.pin = clean.pin; target.state = clean.state; target.landmark = clean.landmark; target.updatedAt = now;
+  } else {
+    target = {id:genAddrId(), name:clean.name, phone:clean.phone, addr:clean.addr, pin:clean.pin, state:clean.state, landmark:clean.landmark, updatedAt:now};
+    list.unshift(target);
+  }
+  writeMyAddresses(list, false);
+  return target;
+}
+function deleteMyAddress(id){
+  var list = getMyAddresses().filter(function(a){ return a.id !== id; });
+  writeMyAddresses(list, false);
+  if(selectedAddrId===id) selectedAddrId = null;
+  if(accEditingAddrId===id) accEditingAddrId = null;
+}
+/* Order complete / form submit hone par pata is account ke saath save karo (purana naam, naya system) */
+function saveAddressToAccount(addrObj){
+  if(!addrObj) return;
+  upsertMyAddress({name:addrObj.name || "", phone:addrObj.phone || "", addr:addrObj.addr || "", pin:addrObj.pin || "", state:addrObj.state || "", landmark:addrObj.landmark || ""}, null);
+}
+/* ---------- Firebase sync — userAddresses/<account-key> document ---------- */
+function addrDocIdFor(key){
+  return String(key || "").replace(/[^a-zA-Z0-9_-]/g, "_");
+}
+function syncAddressesToFirebase(list){
+  try{
+    if(!fbDb) return;
+    var u = currentUser();
+    if(!u) return;
+    var key = accIdentity(u);
+    var docId = addrDocIdFor(key);
+    if(!docId) return;
+    fbDb.collection("userAddresses").doc(docId).set({
+      accountKey: key,
+      addresses: list,
+      updatedAt: Date.now()
+    }).catch(function(){ /* Firebase fail ho to browser wala save hi kaafi hai */ });
+  }catch(e){}
+}
+function pullAddressesFromFirebase(done){
+  var finish = function(){ if(done) done(); };
+  try{
+    if(!fbDb){ finish(); return; }
+    var u = currentUser();
+    if(!u){ finish(); return; }
+    var docId = addrDocIdFor(accIdentity(u));
+    if(!docId){ finish(); return; }
+    fbDb.collection("userAddresses").doc(docId).get().then(function(snap){
+      try{
+        if(snap && snap.exists){
+          var d = snap.data() || {};
+          var remote = Array.isArray(d.addresses) ? d.addresses : [];
+          if(remote.length){
+            var local = getMyAddresses();
+            var changed = false;
+            remote.forEach(function(r){
+              if(!r || !r.id) return;
+              var idx = -1;
+              for(var i=0;i<local.length;i++){ if(local[i].id===r.id) idx = i; }
+              if(idx < 0){ local.push(r); changed = true; }
+              else if((r.updatedAt || 0) > (local[idx].updatedAt || 0)){ local[idx] = r; changed = true; }
+            });
+            if(changed) writeMyAddresses(local, true);
+          }
+        }
+      }catch(e){}
+      finish();
+    }).catch(function(){ finish(); });
+  }catch(e){ finish(); }
+}
+/* ---------- Checkout — saved address list ---------- */
+function addrCardHTML(a, selected, forAccount){
+  var sel = selected && a.id===selectedAddrId;
+  var lines = escTxt(a.addr || "") + "<br>PIN Code: " + escTxt(a.pin || "") +
+    (a.state ? "<br>State: " + escTxt(a.state) : "") +
+    (a.landmark ? "<br>Landmark: " + escTxt(a.landmark) : "");
+  var useBtn = forAccount ? "" :
+    '<button type="button" class="addr-act-btn use" data-addr-use="' + a.id + '">' + (sel ? "✓ Chuna Hua Address" : "Ye Address Use Karo") + "</button>";
+  return '<div class="addr-card' + (sel ? " selected" : "") + '" data-addr-card="' + a.id + '">' +
+    "<b>" + escTxt(a.name || "") + '</b> <span class="a-phone">• ' + escTxt(a.phone || "") + "</span>" +
+    '<p class="a-lines">' + lines + "</p>" +
+    '<div class="addr-actions">' + useBtn +
+    '<button type="button" class="addr-act-btn" data-addr-edit="' + a.id + '">✏️ Edit</button>' +
+    '<button type="button" class="addr-act-btn del" data-addr-del="' + a.id + '">🗑️ Delete</button>' +
+    "</div></div>";
+}
+function fillBuyFormWithAddress(a){
+  if(!a) return;
+  var cu = currentUser();
+  var cn = document.getElementById("custName");
+  var cp = document.getElementById("custPhone");
+  var ca = document.getElementById("custAddr");
+  var cpin = document.getElementById("custPin");
+  var cs = document.getElementById("custState");
+  var cl = document.getElementById("custLandmark");
+  if(cn) cn.value = a.name || (cu ? cu.name : "") || "";
+  if(cp) cp.value = a.phone || (cu ? cu.phone : "") || "";
+  if(ca) ca.value = a.addr || "";
+  if(cpin) cpin.value = a.pin || "";
+  if(cs) cs.value = a.state || "";
+  if(cl) cl.value = a.landmark || "";
+  selectedAddrId = a.id;
+  renderSavedAddrList();
+}
+function renderSavedAddrList(){
+  var wrap = document.getElementById("savedAddrWrap");
+  var box = document.getElementById("savedAddrList");
+  if(!wrap || !box) return;
+  var list = getMyAddresses();
+  if(!list.length){ wrap.style.display = "none"; box.innerHTML = ""; return; }
+  wrap.style.display = "block";
+  box.innerHTML = list.map(function(a){ return addrCardHTML(a, true, false); }).join("");
+}
+function armDeleteBtn(btn, id, rerender){
+  if(btn.dataset.armed === "1"){
+    deleteMyAddress(id);
+    toast("🗑️ Address delete ho gaya");
+    rerender();
+    return true;
+  }
+  btn.dataset.armed = "1";
+  btn.classList.add("armed");
+  btn.textContent = "Pakka Delete Karo?";
+  setTimeout(function(){
+    if(btn.isConnected && btn.dataset.armed === "1"){
+      btn.dataset.armed = "";
+      btn.classList.remove("armed");
+      btn.textContent = "🗑️ Delete";
+    }
+  }, 3500);
+  return true;
+}
+(function(){
+  var listEl = document.getElementById("savedAddrList");
+  if(listEl){
+    listEl.addEventListener("click", function(e){
+      var useBtn = e.target.closest("[data-addr-use]");
+      var editBtn = e.target.closest("[data-addr-edit]");
+      var delBtn = e.target.closest("[data-addr-del]");
+      var card = e.target.closest("[data-addr-card]");
+      if(delBtn){ armDeleteBtn(delBtn, delBtn.getAttribute("data-addr-del"), function(){ renderSavedAddrList(); renderAccAddresses(); }); return; }
+      var id = null;
+      if(useBtn) id = useBtn.getAttribute("data-addr-use");
+      else if(editBtn) id = editBtn.getAttribute("data-addr-edit");
+      else if(card) id = card.getAttribute("data-addr-card");
+      if(!id) return;
+      var list = getMyAddresses();
+      for(var i=0;i<list.length;i++){
+        if(list[i].id===id){
+          fillBuyFormWithAddress(list[i]);
+          buyFormDirty = false;
+          if(editBtn) toast("✏️ Address form mein bhar diya hai — badal kar “Aage Badho” dabao, wahi address update ho jayega");
+          var f = document.getElementById("buyForm");
+          if(f && editBtn) f.scrollIntoView({behavior:"smooth", block:"center"});
+          break;
+        }
+      }
+    });
+  }
+  var newBtn = document.getElementById("addrNewBtn");
+  if(newBtn){
+    newBtn.addEventListener("click", function(){
+      selectedAddrId = null;
+      ["custName","custPhone","custAddr","custPin","custState","custLandmark"].forEach(function(fid){
+        var el = document.getElementById(fid);
+        if(el) el.value = "";
+      });
+      var cu = currentUser();
+      var cn = document.getElementById("custName");
+      if(cn && cu) cn.value = cu.name || "";
+      renderSavedAddrList();
+      buyFormDirty = false;
+      if(cn) cn.focus();
+      toast("Naya address bharo — “Aage Badho” dabane par ye bhi save ho jayega");
+    });
+  }
+})();
+/* ---------- Account section — saved address dekho / edit / delete / naya jodo ---------- */
+function accAddrMsg(text, ok){
+  var m = document.getElementById("accAddrMsg");
+  if(!m) return;
+  m.textContent = text;
+  m.className = "ap-msg show " + (ok ? "ok" : "bad");
+}
+function clearAccAddrForm(){
+  accEditingAddrId = null;
+  ["accAName","accAPhone","accAAddr","accAPin","accAState","accALandmark"].forEach(function(fid){
+    var el = document.getElementById(fid);
+    if(el) el.value = "";
+  });
+  ["aafName","aafPhone","aafAddr","aafPin"].forEach(function(fid){
+    var el = document.getElementById(fid);
+    if(el) el.classList.remove("invalid");
+  });
+  var t = document.getElementById("accAddrFormTitle");
+  if(t) t.textContent = "➕ Naya Address Jodo";
+  var sb = document.getElementById("accAddrSaveBtn");
+  if(sb) sb.textContent = "💾 Address Save Karo";
+  var cb = document.getElementById("accAddrCancelBtn");
+  if(cb) cb.classList.remove("show");
+}
+function renderAccAddresses(){
+  var box = document.getElementById("accAddrList");
+  if(!box) return;
+  var list = getMyAddresses();
+  if(!list.length){
+    box.innerHTML = '<div class="orders-empty" style="padding:18px 10px"><p>Abhi koi address save nahi hai.<br>Neeche form se pehla address jodo — ya Buy Now ke time bhara address apne aap yahan save ho jayega.</p></div>';
+    return;
+  }
+  box.innerHTML = list.map(function(a){ return addrCardHTML(a, false, true); }).join("");
+}
+(function(){
+  var box = document.getElementById("accAddrList");
+  if(box){
+    box.addEventListener("click", function(e){
+      var editBtn = e.target.closest("[data-addr-edit]");
+      var delBtn = e.target.closest("[data-addr-del]");
+      if(delBtn){ armDeleteBtn(delBtn, delBtn.getAttribute("data-addr-del"), function(){ renderAccAddresses(); renderSavedAddrList(); clearAccAddrForm(); }); return; }
+      if(!editBtn) return;
+      var id = editBtn.getAttribute("data-addr-edit");
+      var list = getMyAddresses();
+      for(var i=0;i<list.length;i++){
+        if(list[i].id===id){
+          var a = list[i];
+          accEditingAddrId = id;
+          document.getElementById("accAName").value = a.name || "";
+          document.getElementById("accAPhone").value = a.phone || "";
+          document.getElementById("accAAddr").value = a.addr || "";
+          document.getElementById("accAPin").value = a.pin || "";
+          document.getElementById("accAState").value = a.state || "";
+          document.getElementById("accALandmark").value = a.landmark || "";
+          document.getElementById("accAddrFormTitle").textContent = "✏️ Address Edit Karo";
+          document.getElementById("accAddrSaveBtn").textContent = "💾 Badla Hua Address Save Karo";
+          document.getElementById("accAddrCancelBtn").classList.add("show");
+          var f = document.getElementById("accAddrForm");
+          if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+          break;
+        }
+      }
+    });
+  }
+  var cancelBtn = document.getElementById("accAddrCancelBtn");
+  if(cancelBtn) cancelBtn.addEventListener("click", clearAccAddrForm);
+  var form = document.getElementById("accAddrForm");
+  if(form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = document.getElementById("accAName").value.trim();
+      var phone = document.getElementById("accAPhone").value.replace(/\D/g, "");
+      if(phone.length===12 && phone.indexOf("91")===0) phone = phone.slice(2);
+      if(phone.length===11 && phone.charAt(0)==="0") phone = phone.slice(1);
+      var addr = document.getElementById("accAAddr").value.trim();
+      var pin = document.getElementById("accAPin").value.replace(/\D/g, "");
+      var state = document.getElementById("accAState").value;
+      var landmark = document.getElementById("accALandmark").value.trim();
+      var okName = name.length>=2;
+      var okPhone = /^[6-9]\d{9}$/.test(phone);
+      var okAddr = addr.length>=10;
+      var okPin = /^[1-9]\d{5}$/.test(pin);
+      document.getElementById("aafName").classList.toggle("invalid", !okName);
+      document.getElementById("aafPhone").classList.toggle("invalid", !okPhone);
+      document.getElementById("aafAddr").classList.toggle("invalid", !okAddr);
+      document.getElementById("aafPin").classList.toggle("invalid", !okPin);
+      if(!(okName && okPhone && okAddr && okPin)){
+        accAddrMsg("❌ Kuch details adhuri hain — laal wale hisse check karo.", false);
+        return;
+      }
+      var wasEdit = !!accEditingAddrId;
+      upsertMyAddress({name:name, phone:phone, addr:addr, pin:pin, state:state, landmark:landmark}, accEditingAddrId);
+      clearAccAddrForm();
+      renderAccAddresses();
+      renderSavedAddrList();
+      accAddrMsg(wasEdit ? "✅ Address update ho gaya — ab yehi address Buy Now par apne aap bhara milega." : "✅ Address save ho gaya — ab ye Buy Now par apne aap bhara milega.", true);
+      toast("✅ Address save ho gaya");
+    });
+  }
+})();
 function firstNameOf(name){
   return (name || "").trim().split(/\s+/)[0] || "Dost";
 }
@@ -3070,6 +3597,9 @@ function openLogin(){
     if(u.email) contactBits.push("\u2709\uFE0F " + u.email);
     if(u.phone) contactBits.push("\uD83D\uDCF1 " + u.phone);
     document.getElementById("accPhone").textContent = contactBits.length ? contactBits.join("  \u2022  ") : "\u2014";
+    /* Is account ke saved address dikhao — pehle browser wale, phir Firebase wale bhi mila lo */
+    renderAccAddresses();
+    pullAddressesFromFirebase(function(){ renderAccAddresses(); });
   } else {
     document.getElementById("loginFormWrap").style.display = "block";
     document.getElementById("accountWrap").style.display = "none";
@@ -3141,6 +3671,8 @@ function completeAuthLogin(acc, isNew, viaLabel){
   try{ if(fbAuth) fbAuth.signOut(); }catch(e){}
   setSession(accIdentity(acc));
   updateLoginUI();
+  /* Login hote hi is account ke Firebase par save address bhi le aao (dusre phone/browser par bhare hue) */
+  pullAddressesFromFirebase(function(){ renderAccAddresses(); });
   var resume = pendingOrderAfterLogin;
   closeLogin();
   toast(isNew ? ("\uD83C\uDF89 Account ban gaya! Welcome, " + firstNameOf(acc.name) + "!") : ("\uD83D\uDC4B Welcome back, " + firstNameOf(acc.name) + "! " + viaLabel + " se login ho gaya."));
@@ -3631,7 +4163,7 @@ updateOrdersBadge();
     }
     /* Order kaise karein */
     if(has(t, ["order kaise", "kaise order", "order karna", "kharid", "buy kaise", "order process", "order steps", "kaise kharidein", "kaise lein", "mangwana"])){
-      return "🛒 Order karna bahut aasan hai — 6 step:\n\n1️⃣ Product pasand karo — “Cart mein daalo” ya seedha “Buy Now” dabao\n2️⃣ Login karo (bina login order nahi hota) — email, Google, GitHub ya Facebook se\n3️⃣ Address form bharo — naam, phone number, pura pata, 6 ank ka PIN code aur landmark\n4️⃣ Payment mode chuno — Cash on Delivery (COD) ya UPI\n5️⃣ UPI ho to QR se payment karke aage badho\n6️⃣ “Order Confirm Karo” dabate hi Order ID milega 🎉 — status My Orders mein kabhi bhi dekho\n\nCancel 24 ghante ke andar aur return 5 din ke andar — dono My Orders se hi hote hain.";
+      return "🛒 Order karna bahut aasan hai — 6 step:\n\n1️⃣ Product pasand karo — “Cart mein daalo” ya seedha “Buy Now” dabao\n2️⃣ Login karo (bina login order nahi hota) — email, Google, GitHub ya Facebook se\n3️⃣ Address form bharo — naam, phone number, pura pata, 6 ank ka PIN code, state aur landmark\n4️⃣ Payment mode chuno — Cash on Delivery (COD) ya UPI\n5️⃣ UPI ho to QR se payment karke aage badho\n6️⃣ “Order Confirm Karo” dabate hi Order ID milega 🎉 — status My Orders mein kabhi bhi dekho\n\nCancel 24 ghante ke andar aur return 5 din ke andar — dono My Orders se hi hote hain.";
     }
     /* Price / products */
     if(has(t, ["daam", "price", "kitne ka", "kitne ki", "rate", "perfume hai", "watch hai", "toy hai", "lipstick hai", "charger hai", "earbud hai", "earbuds hai", "charger milta", "charger hai kya", "kya kya milta", "products", "saaman kya", "sabse sasta", "offer", "discount", "chhoot"])){
