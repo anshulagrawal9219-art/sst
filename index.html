@@ -444,6 +444,30 @@
   .toast.show{transform:translate(-50%,0)}
   @media (prefers-color-scheme: dark){ .toast{background:#F2F5FF;color:#0C1526} }
 
+  /* ---------- DRL Bot — customer care chat ---------- */
+  .drlbot-fab{position:fixed;right:16px;bottom:16px;z-index:85;display:inline-flex;align-items:center;gap:9px;background:var(--grad-mart);color:#fff;border:0;border-radius:99px;padding:13px 20px 13px 15px;font-weight:800;font-size:1rem;min-height:52px;box-shadow:0 14px 30px rgba(255,46,126,.35)}
+  .drlbot-fab:active{transform:scale(.97)}
+  .drlbot-fab .fab-dot{width:9px;height:9px;border-radius:50%;background:#7CF2B8;flex-shrink:0}
+  .drlbot-panel{position:fixed;right:16px;bottom:80px;z-index:96;width:min(384px,calc(100vw - 24px));height:min(580px,calc(100dvh - 104px));background:var(--surface);border:1px solid var(--line-strong);border-radius:20px;box-shadow:var(--shadow-lg);display:none;flex-direction:column;overflow:hidden}
+  .drlbot-panel.open{display:flex}
+  .drlbot-head{display:flex;align-items:center;gap:11px;background:linear-gradient(100deg,#DFEBFF 0%,#EAF1FF 45%,#FFE9F1 100%);border-bottom:1px solid var(--line);padding:12px 14px}
+  .drlbot-avatar{width:42px;height:42px;border-radius:50%;background:var(--grad-mart);color:#fff;display:grid;place-items:center;flex-shrink:0}
+  .drlbot-head b{display:block;font-size:1.05rem;line-height:1.2}
+  .drlbot-head span.sub{display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-top:1px}
+  .drlbot-close{margin-left:auto;width:42px;height:42px;min-height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink);flex-shrink:0}
+  .drlbot-msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:9px;background:var(--bg)}
+  .drlbot-msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:.93rem;font-weight:600;line-height:1.55;white-space:pre-line;word-break:break-word}
+  .drlbot-msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start;color:var(--ink)}
+  .drlbot-msg.user{background:linear-gradient(120deg,#CFE3FF,#A9C8FF);color:#0B2A6B;border-bottom-right-radius:5px;align-self:flex-end}
+  .drlbot-msg.typing{color:var(--muted);font-style:italic}
+  .drlbot-chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 2px;background:var(--surface);border-top:1px solid var(--line)}
+  .drlbot-chips button{border:1px solid var(--line-strong);background:var(--blue-soft);color:var(--blue);border-radius:99px;padding:8px 13px;font-weight:800;font-size:.82rem;min-height:40px}
+  .drlbot-chips button:hover{background:#CFE3FF}
+  .drlbot-form{display:flex;gap:8px;padding:10px 12px 12px;background:var(--surface)}
+  .drlbot-form input{flex:1;border:1px solid var(--line-strong);border-radius:12px;padding:11px 13px;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);min-height:48px;min-width:0}
+  .drlbot-send{width:48px;height:48px;min-height:48px;border-radius:12px;border:0;background:var(--grad-mart);color:#fff;display:grid;place-items:center;flex-shrink:0}
+  @media (max-width:600px){ .drlbot-panel{right:12px;left:12px;width:auto;bottom:78px} .drlbot-fab{right:12px;bottom:12px} }
+
   /* Responsive */
   @media (max-width:1020px){
     .grid{grid-template-columns:repeat(3,1fr)}
@@ -1099,6 +1123,42 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+
+<!-- DRL BOT — customer care chat (automatic bot, koi insaan nahi) -->
+<button class="drlbot-fab" id="drlBotFab" aria-label="DRL Bot se chat karo — customer care bot">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-.9L3 20l.9-5.5A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
+  <span>DRL Bot</span>
+  <span class="fab-dot" aria-hidden="true"></span>
+</button>
+<div class="drlbot-panel" id="drlBotPanel" role="dialog" aria-label="DRL Bot — customer care chat" aria-hidden="true">
+  <div class="drlbot-head">
+    <span class="drlbot-avatar" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-.9L3 20l.9-5.5A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
+    </span>
+    <div>
+      <b>DRL Bot</b>
+      <span class="sub">Customer care bot — turant automatic jawab</span>
+    </div>
+    <button class="drlbot-close" id="drlBotClose" aria-label="Chat band karo">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drlbot-msgs" id="drlBotMsgs" aria-live="polite"></div>
+  <div class="drlbot-chips" id="drlBotChips">
+    <button type="button" data-q="Order kaise karein?">🛒 Order kaise karein?</button>
+    <button type="button" data-q="Payment COD ya UPI kaise hoga?">💵 Payment COD / UPI</button>
+    <button type="button" data-q="Return kaise hoga?">↩️ Return kaise hoga?</button>
+    <button type="button" data-q="Mera order status kahan dekhu?">📦 Mera order status</button>
+    <button type="button" data-q="Login nahi ho raha, kya karu?">👤 Login nahi ho raha</button>
+    <button type="button" data-q="Delivery kaise hogi?">🚚 Delivery kaise hogi?</button>
+  </div>
+  <form class="drlbot-form" id="drlBotForm">
+    <input type="text" id="drlBotInput" placeholder="Apna sawal yahan likho…" autocomplete="off" aria-label="DRL Bot ko sawal likho" />
+    <button type="submit" class="drlbot-send" aria-label="Sawal bhejo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+    </button>
+  </form>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -3033,14 +3093,20 @@ document.getElementById("loginForm").addEventListener("submit", function(e){
     }).catch(fail);
   }
 });
-/* ---------- Google / GitHub / Facebook se Login \u2014 Firebase Authentication (redirect) ----------
-   Button dabate hi browser provider ke login page par jata hai (popup nahi), aur login
-   hote hi wapas isi site par aa jata hai \u2014 phone par bhi ye tareeka safed loading
-   screen par atakata nahi. Login hote hi customer ka naam aur email usi ke account se
-   aata hai, aur wahi local account/session lagta hai jo email login se lagta hai
-   (Buy Now prefill, saved address, My Orders sab same). Agar Firebase Console mein
-   Google/GitHub/Facebook provider on nahi hai to Firebase error deta hai \u2014 us case
-   mein wapas aane par neeche saaf Hindi message dikhta hai. */
+/* ---------- Google / GitHub / Facebook se Login — Firebase Authentication (popup pehle, redirect fallback) ----------
+   Pehle popup wala tareeka chalta hai: ek chhoti si window khulti hai, wahan account
+   chunte hi login isi page par pura ho jata hai — page badalta hi nahi. Sirf redirect
+   wala purana tareeka is site par fail ho raha tha, kyunki site GitHub Pages par hai
+   aur Firebase ka login page (firebaseapp.com) dusre domain par hai — naye browser
+   wapas aane par us cross-domain login state ko padh hi nahi paate, isliye har baar
+   "login pura nahi hua" aa raha tha. Popup mein ye dikkat nahi aati.
+   Agar browser popup rok de ya popup is mahaul mein chale hi na, to apne aap redirect
+   wala tareeka fallback ke roop mein chal jata hai — uska result neeche wale
+   getRedirectResult / onAuthStateChanged hisse mein sambhala jata hai.
+   Login hote hi customer ka naam aur email usi ke account se aata hai, aur wahi local
+   account/session lagta hai jo email login se lagta hai (Buy Now prefill, saved address,
+   My Orders sab same). Agar Firebase Console mein Google/GitHub/Facebook provider on
+   nahi hai to Firebase error deta hai — us case mein neeche saaf Hindi message dikhta hai. */
 var socialBusy = false;
 var SOCIAL_REDIRECT_KEY = "drlmart_social_redirect_v1";
 function socialShowMsg(text, ok){
@@ -3056,7 +3122,11 @@ function socialErrorMessage(err, label){
   if(code==="auth/redirect-cancelled-by-user") return "\u274C " + label + " login beech mein band ho gaya \u2014 phir se " + label + " wala button dabao.";
   if(code==="auth/account-exists-with-different-credential") return "\u274C Ye email kisi dusre login tareeke se pehle se juda hai \u2014 wahi tareeka use karo (dusra wala button ya email login).";
   if(code==="auth/network-request-failed") return "\u274C Internet connection mein dikkat hai \u2014 net check karke phir try karo.";
-  return "\u274C " + label + " se login nahi ho paya \u2014 phir try karo.";
+  if(code==="auth/internal-error") return "\u274C " + label + " login mein browser wali dikkat aayi (auth/internal-error) \u2014 browser ki cookies / site data allow karke phir try karo, ya dusre browser se try karo.";
+  if(code==="auth/web-storage-unsupported") return "\u274C Browser ka storage band hai \u2014 cookies / site data allow karke phir try karo, bina iske redirect login nahi hoga.";
+  if(code==="auth/invalid-credential") return "\u274C " + label + " se mili login jaankari accept nahi hui \u2014 phir se button dabakar try karo.";
+  if(code==="auth/timeout") return "\u274C " + label + " login mein bahut der lag gayi \u2014 net check karke phir try karo.";
+  return "\u274C " + label + " se login nahi ho paya" + (code ? " (" + code + ")" : "") + " \u2014 phir try karo.";
 }
 function socialLabel(kind){
   return kind==="google" ? "Google" : (kind==="facebook" ? "Facebook" : "GitHub");
@@ -3065,35 +3135,78 @@ function socialLogin(kind){
   if(socialBusy) return;
   var label = socialLabel(kind);
   if(!fbAuth || !window.firebase || !firebase.auth){
-    socialShowMsg("\u274C Firebase se connect nahi ho paya \u2014 internet check karke phir try karo, ya email se login kar lo.", false);
+    socialShowMsg("❌ Firebase se connect nahi ho paya — internet check karke phir try karo, ya email se login kar lo.", false);
     return;
   }
   var provider = kind==="google" ? new firebase.auth.GoogleAuthProvider() : (kind==="facebook" ? new firebase.auth.FacebookAuthProvider() : new firebase.auth.GithubAuthProvider());
+  if(kind==="google" && provider.setCustomParameters) provider.setCustomParameters({prompt:"select_account"});
   var gBtn = document.getElementById("googleLoginBtn");
   var hBtn = document.getElementById("githubLoginBtn");
   var fBtn = document.getElementById("facebookLoginBtn");
   var btn = kind==="google" ? gBtn : (kind==="facebook" ? fBtn : hBtn);
-  var btnHTML = btn.innerHTML;
+  var btns = [gBtn, hBtn, fBtn];
+  var btnHTMLs = btns.map(function(b){ return b.innerHTML; });
   socialBusy = true;
-  gBtn.disabled = true;
-  hBtn.disabled = true;
-  fBtn.disabled = true;
-  btn.textContent = "\u23F3 " + label + " login page khul raha hai\u2026";
-  socialShowMsg("\u23F3 " + label + " ka login page khul raha hai \u2014 wahan apna account chuno, login hote hi tum wapas DRL Mart par aa jaoge.", true);
-  /* Redirect mein page badal jata hai, isliye provider aur pending order ki jaankari
-     yahin save kar lo \u2014 wapas aane par getRedirectResult wahan se utha lega */
-  try{
-    localStorage.setItem(SOCIAL_REDIRECT_KEY, JSON.stringify({kind:kind, pendingOrder:pendingOrderAfterLogin ? 1 : 0, ts:Date.now()}));
-  }catch(e){}
-  fbAuth.signInWithRedirect(provider).catch(function(err){
-    try{ localStorage.removeItem(SOCIAL_REDIRECT_KEY); }catch(e){}
+  btns.forEach(function(b){ b.disabled = true; });
+  btn.textContent = "⏳ " + label + " ki window khul rahi hai…";
+  socialShowMsg("⏳ " + label + " ki chhoti login window khul rahi hai — wahan apna account chuno, login isi page par pura ho jayega, page badlega nahi.", true);
+  function resetButtons(){
     socialBusy = false;
-    gBtn.disabled = false;
-    hBtn.disabled = false;
-    fBtn.disabled = false;
-    btn.innerHTML = btnHTML;
-    socialShowMsg(socialErrorMessage(err, label), false);
-  });
+    btns.forEach(function(b, i){ b.disabled = false; b.innerHTML = btnHTMLs[i]; });
+  }
+  function clearMarker(){
+    try{ localStorage.removeItem(SOCIAL_REDIRECT_KEY); }catch(e){}
+    try{ sessionStorage.removeItem(SOCIAL_REDIRECT_KEY); }catch(e){}
+  }
+  function saveMarker(){
+    /* Redirect fallback mein page badal jata hai, isliye provider aur pending order ki
+       jaankari yahin save kar lo — wapas aane par getRedirectResult wahan se utha lega */
+    try{
+      var markerVal = JSON.stringify({kind:kind, pendingOrder:pendingOrderAfterLogin ? 1 : 0, ts:Date.now()});
+      localStorage.setItem(SOCIAL_REDIRECT_KEY, markerVal);
+      try{ sessionStorage.setItem(SOCIAL_REDIRECT_KEY, markerVal); }catch(e2){}
+    }catch(e){}
+  }
+  function startRedirect(){
+    saveMarker();
+    fbAuth.signInWithRedirect(provider).catch(function(err){
+      clearMarker();
+      resetButtons();
+      socialShowMsg(socialErrorMessage(err, label), false);
+    });
+  }
+  function startPopup(){
+    fbAuth.signInWithPopup(provider).then(function(cred){
+      resetButtons();
+      clearMarker();
+      if(cred && cred.user){
+        var r = upsertFbAccount(cred.user, kind, "");
+        completeAuthLogin(r.acc, r.isNew, label);
+      } else {
+        socialShowMsg("❌ " + label + " se login pura nahi hua — phir se button dabakar try karo.", false);
+      }
+    }).catch(function(err){
+      var code = (err && err.code) || "";
+      if(code==="auth/popup-blocked" || code==="auth/operation-not-supported-in-this-environment" || code==="auth/cancelled-popup-request"){
+        /* Popup is mahaul mein khul nahi paya — redirect wala tareeka fallback ke roop mein chalao */
+        socialShowMsg("⏳ Popup khul nahi paya — ab " + label + " ke login page par le ja rahe hain, login karke tum wapas yahin aa jaoge.", true);
+        startRedirect();
+        return;
+      }
+      resetButtons();
+      if(code==="auth/popup-closed-by-user"){
+        socialShowMsg("❌ " + label + " ki login window beech mein band ho gayi — phir se " + label + " wala button dabao aur khuli window mein apna account chuno.", false);
+        return;
+      }
+      socialShowMsg(socialErrorMessage(err, label), false);
+    });
+  }
+  /* Popup se pehle persistence LOCAL pakka karo — taaki Firebase ko login state sahi mile */
+  if(fbAuth.setPersistence && firebase.auth.Auth && firebase.auth.Auth.Persistence && firebase.auth.Auth.Persistence.LOCAL){
+    fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(startPopup, startPopup);
+  } else {
+    startPopup();
+  }
 }
 document.getElementById("googleLoginBtn").addEventListener("click", function(){ socialLogin("google"); });
 document.getElementById("githubLoginBtn").addEventListener("click", function(){ socialLogin("github"); });
@@ -3104,13 +3217,61 @@ if(fbAuth && fbAuth.getRedirectResult){
   var savedRedirect = null;
   try{
     var rawRedirect = localStorage.getItem(SOCIAL_REDIRECT_KEY);
+    if(!rawRedirect){ try{ rawRedirect = sessionStorage.getItem(SOCIAL_REDIRECT_KEY); }catch(e0){} }
     if(rawRedirect) savedRedirect = JSON.parse(rawRedirect);
-    localStorage.removeItem(SOCIAL_REDIRECT_KEY);
+    /* Marker yahin DELETE mat karo — pehle wali gadbad yahi thi: result milne se pehle
+       marker ud jata tha aur getRedirectResult ka null aate hi bina auth state check kiye
+       "login pura nahi hua" dikha diya jata tha. Marker ab sirf tab hatega jab login ka
+       faisla pakka ho jaye (success ya asli fail). */
   }catch(e){}
+  var socialRedirectDone = false;
+  var socialGrrSettled = false, socialAuthSettled = false;
+  var socialGrrError = null, socialAuthUser = null;
+  function clearSocialMarker(){
+    try{ localStorage.removeItem(SOCIAL_REDIRECT_KEY); }catch(e){}
+    try{ sessionStorage.removeItem(SOCIAL_REDIRECT_KEY); }catch(e){}
+  }
+  function finishSocialWithUser(user){
+    if(socialRedirectDone || !user) return;
+    socialRedirectDone = true;
+    clearSocialMarker();
+    var via = (savedRedirect && savedRedirect.kind) || "social";
+    var provs = user.providerData || [];
+    for(var i=0;i<provs.length;i++){
+      if(provs[i].providerId==="google.com") via = "google";
+      if(provs[i].providerId==="github.com") via = "github";
+      if(provs[i].providerId==="facebook.com") via = "facebook";
+    }
+    if(savedRedirect && savedRedirect.pendingOrder) pendingOrderAfterLogin = true;
+    var r = upsertFbAccount(user, via, "");
+    var label = (via==="google" || via==="facebook" || via==="github") ? socialLabel(via) : "Social";
+    completeAuthLogin(r.acc, r.isNew, label);
+  }
+  function maybeFinishSocialRedirect(){
+    if(socialRedirectDone) return;
+    if(socialAuthUser){ finishSocialWithUser(socialAuthUser); return; }
+    if(socialGrrSettled && socialAuthSettled){
+      socialRedirectDone = true;
+      var hadMarker = !!savedRedirect;
+      var err = socialGrrError;
+      clearSocialMarker();
+      if(!hadMarker && !err) return; /* aam page load hai — koi redirect login chal hi nahi raha tha */
+      openLogin();
+      if(err){
+        var kind2 = (savedRedirect && savedRedirect.kind) || "google";
+        socialShowMsg(socialErrorMessage(err, socialLabel(kind2)), false);
+      } else if(savedRedirect){
+        socialShowMsg("\u274C " + socialLabel(savedRedirect.kind) + " login pura nahi hua \u2014 lagta hai login page beech mein band ho gaya, ya browser ne redirect / cookies rok diye. Phir se button dabakar try karo, aur browser mein is site ki cookies / site data allow rakho.", false);
+      }
+    }
+  }
   /* Bahut purana bacha hua marker ho to use ignore karo */
-  if(savedRedirect && savedRedirect.ts && (Date.now() - savedRedirect.ts) > 10*60*1000) savedRedirect = null;
+  if(savedRedirect && savedRedirect.ts && (Date.now() - savedRedirect.ts) > 30*60*1000) savedRedirect = null;
   fbAuth.getRedirectResult().then(function(cred){
+    if(socialRedirectDone) return;
     if(cred && cred.user){
+      socialRedirectDone = true;
+      clearSocialMarker();
       var via = (savedRedirect && savedRedirect.kind) || "social";
       var provs = cred.user.providerData || [];
       for(var i=0;i<provs.length;i++){
@@ -3122,18 +3283,51 @@ if(fbAuth && fbAuth.getRedirectResult){
       var r = upsertFbAccount(cred.user, via, "");
       var label = (via==="google" || via==="facebook" || via==="github") ? socialLabel(via) : "Social";
       completeAuthLogin(r.acc, r.isNew, label);
-    } else if(savedRedirect){
-      /* Login page se bina login kiye wapas aa gaye */
-      openLogin();
-      socialShowMsg("\u274C " + socialLabel(savedRedirect.kind) + " login pura nahi hua \u2014 phir se button dabakar try karo.", false);
+    } else {
+      /* Result abhi null hai — turant "fail" mat mano. Redirect se wapas aane par Firebase
+         user ko aksar thodi der mein onAuthStateChanged se deta hai; faisla state machine
+         (maybeFinishSocialRedirect) dono raaston ke settle hone par hi karegi. */
+      socialGrrSettled = true;
+      maybeFinishSocialRedirect();
     }
   }).catch(function(err){
-    if(err){
-      var kind2 = (savedRedirect && savedRedirect.kind) || "google";
-      openLogin();
-      socialShowMsg(socialErrorMessage(err, socialLabel(kind2)), false);
-    }
+    socialGrrSettled = true;
+    socialGrrError = err || null;
+    maybeFinishSocialRedirect();
   });
+  /* Dusra pakka rasta — onAuthStateChanged: redirect login ka user yahan bhi mil sakta hai.
+     Ye sirf social (Google/GitHub/Facebook) user par hi kaam karega; admin ka email/password
+     wala Firebase session isse kabhi nahi chhedega. */
+  if(fbAuth.onAuthStateChanged){
+    var unsubSocial = fbAuth.onAuthStateChanged(function(user){
+      if(socialRedirectDone){ if(unsubSocial) unsubSocial(); return; }
+      if(user){
+        var pv = user.providerData || [];
+        var isSocial = false;
+        for(var j=0;j<pv.length;j++){
+          if(pv[j].providerId==="google.com" || pv[j].providerId==="github.com" || pv[j].providerId==="facebook.com") isSocial = true;
+        }
+        if(isSocial){
+          socialAuthUser = user;
+          socialAuthSettled = true;
+          if(unsubSocial) unsubSocial();
+          maybeFinishSocialRedirect();
+          return;
+        }
+      }
+      socialAuthSettled = true;
+      maybeFinishSocialRedirect();
+    });
+  } else {
+    socialAuthSettled = true;
+  }
+  /* Safety: 7 second mein bhi auth state na aaye to marker wale case ka faisla kar do */
+  setTimeout(function(){
+    if(!socialRedirectDone && savedRedirect){
+      socialAuthSettled = true;
+      maybeFinishSocialRedirect();
+    }
+  }, 7000);
 }
 
 document.getElementById("logoutBtn").addEventListener("click", function(){
@@ -3202,6 +3396,149 @@ updateOrdersBadge();
   });
   btn.addEventListener("click", function(){
     if(steps) steps.classList.toggle("open");
+  });
+})();
+</script>
+<script>
+/* ---------- DRL Bot — customer care chat bot ----------
+   Ye ek automatic bot hai: koi insaan chat nahi karta, dukaan wale ko online rehne ki
+   zaroorat nahi. Bot sirf site ki jaankari deta hai — order NAHI leta, paise NAHI maangta,
+   aur koi personal jaankari (OTP, password, card, address) NAHI maangta. Saare jawab
+   isi page ke andar bane rules se aate hain, kahin bahar kuch nahi jata. */
+(function(){
+  var fab = document.getElementById("drlBotFab");
+  var panel = document.getElementById("drlBotPanel");
+  var closeBtn = document.getElementById("drlBotClose");
+  var msgs = document.getElementById("drlBotMsgs");
+  var form = document.getElementById("drlBotForm");
+  var input = document.getElementById("drlBotInput");
+  var chips = document.getElementById("drlBotChips");
+  if(!fab || !panel || !msgs || !form || !input) return;
+  var greeted = false;
+  var busy = false;
+
+  function scrollDown(){ msgs.scrollTop = msgs.scrollHeight; }
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "drlbot-msg " + who;
+    d.textContent = text;
+    msgs.appendChild(d);
+    scrollDown();
+    return d;
+  }
+  function openBot(){
+    panel.classList.add("open");
+    panel.setAttribute("aria-hidden", "false");
+    if(!greeted){
+      greeted = true;
+      addMsg("Namaste! 🙏 Main DRL Bot hoon — DRL Mart ka customer care bot. Main ek automatic bot hoon, is chat mein koi insaan nahi hai, aur main aapko turant jawab deta hoon.\n\nMain order, delivery, return (5 din), payment (COD / UPI), login aur order status ke sawalon mein madad kar sakta hoon. Neeche ke button dabao ya apna sawal likho!\n\nEk baat saaf kar doon: main order nahi leta aur paise ya koi personal jaankari (OTP, password, address) kabhi nahi maangta — order sirf site par Buy Now se hota hai.", "bot");
+    }
+    setTimeout(function(){ try{ input.focus(); }catch(e){} }, 60);
+  }
+  function closeBot(){
+    panel.classList.remove("open");
+    panel.setAttribute("aria-hidden", "true");
+  }
+  fab.addEventListener("click", function(){
+    if(panel.classList.contains("open")) closeBot(); else openBot();
+  });
+  closeBtn.addEventListener("click", closeBot);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && panel.classList.contains("open")) closeBot();
+  });
+
+  function has(t, words){
+    for(var i=0;i<words.length;i++){ if(t.indexOf(words[i]) !== -1) return true; }
+    return false;
+  }
+
+  function botAnswer(raw){
+    var t = " " + (raw || "").toLowerCase().replace(/\s+/g, " ") + " ";
+
+    /* Pehle suraksha wale sawal — OTP / password / personal jaankari */
+    if(has(t, ["otp", "password bata", "password do", "card number", "cvv", "pin number do", "mera address le", "bank detail"])){
+      return "Rukiye! ⚠️ Main DRL Bot hoon aur main kabhi OTP, password, card number ya koi personal jaankari nahi maangta — aur aap bhi chat mein aisi jaankari mat likho.\n\nDRL Mart par order ke time sirf Buy Now wale form mein naam, phone, address aur PIN code bhara jata hai — chat mein nahi. Agar koi chat mein OTP ya paise maange to wo DRL Mart nahi hai, savdhaan raho!";
+    }
+    /* Bot se order karwane ki koshish */
+    if(has(t, ["order kar do", "order kardo", "order le lo", "mere liye order", "book kar do", "book kardo", "order place kar", "mangwa do", "bhej do mujhe"]) && !has(t, ["kaise", "status", "cancel"])){
+      return "Maafi chaahta hoon 🙏 — main DRL Bot hoon, main khud order nahi le sakta aur paise bhi nahi le sakta. Order karna bahut aasan hai, site par khud hota hai:\n\n1️⃣ Pasand ka product chuno, “Cart mein daalo” ya “Buy Now” dabao\n2️⃣ Pehle login karo (email, Google, GitHub ya Facebook se)\n3️⃣ Address form bharo — naam, phone, pura pata, PIN code\n4️⃣ Payment mode chuno — COD ya UPI\n5️⃣ “Order Confirm Karo” dabate hi Order ID mil jayega 🎉";
+    }
+    /* Insaan se baat karni hai */
+    if(has(t, ["insaan", "insan", "human", "dukaan wale se", "dukan wale se", "owner se", "malik se", "aadmi se baat", "real person", "call kar", "phone number do", "whatsapp"])){
+      return "Samajh sakta hoon 😊 — lekin is chat mein sirf main, DRL Bot, hoon. Koi insaan is chat mein baat nahi karta, aur dukaan wale ko iske liye online rehne ki zaroorat bhi nahi padti — main 24×7 yahin hoon!\n\nAgar aapka sawal site ke baare mein hai (order, delivery, return, payment, login, order status) to main turant jawab de dunga. Koi aur dikkat ho to dukaan par aakar seedha baat ho sakti hai — site par likha bhi hai: “Koi dikkat ho to seedha dukaan par aakar baat karo.”";
+    }
+    /* Order status / My Orders */
+    if(has(t, ["status", "track", "mera order", "my order", "order id", "order kahan", "order kab", "pahucha", "pahuncha", "delivered hua", "order dekho", "orders dekho"])){
+      return "📦 Apne order ka status dekhna aasan hai:\n\n1️⃣ Upar header mein 📦 wala My Orders button dabao (ya menu mein “My Orders”)\n2️⃣ Wahan is phone / browser se kiye gaye saare orders dikhenge\n3️⃣ Har order par status dikhta hai — “Order Confirmed ✅” ya jab dukaan deliver kar de to “Delivered ✅”\n\nOrder confirm hote hi jo Order ID mila tha, use sambhal kar rakho. Dhyaan do: orders isi browser mein dikhte hain, isliye wahi phone / browser use karo jisse order kiya tha.";
+    }
+    /* Return */
+    if(has(t, ["return", "wapas", "refund", "exchange", "badal", "pasand nahi", "kharab nikla", "galat aaya"])){
+      return "↩️ Return ki suvidha hai — order ke 5 din ke andar!\n\n1️⃣ My Orders kholo (upar 📦 wala button)\n2️⃣ Apne order par return wala option dabao aur return request kar do\n3️⃣ Return request site par hi online jaati hai — kahin message bhejne ki zaroorat nahi\n\nDhyaan do: return sirf 5 din ke andar hi hoga, isliye der mat karo. Aur order cancel karna ho to wo 24 ghante ke andar My Orders se hi ho jata hai.";
+    }
+    /* Cancel */
+    if(has(t, ["cancel"])){
+      return "❌ Order cancel karna ho to:\n\n1️⃣ My Orders kholo (upar 📦 wala button)\n2️⃣ Order ke 24 ghante ke andar wahan cancel ka option milta hai, wahi dabao\n3️⃣ Order “Cancelled” ho jayega aur wahin dikhne lagega\n\n24 ghante ke baad cancel nahi hota — phir 5 din ke andar return ka option rehta hai.";
+    }
+    /* Payment */
+    if(has(t, ["payment", "pay kar", "cod", "upi", "cash", "paise kaise", "paisa kaise", "qr", "online pay", "advance"])){
+      return "💵 Payment ke do tareeke hain — order ke time ek chuna jata hai:\n\n1️⃣ Cash on Delivery (COD): saaman milne par cash dena hai, pehle kuch nahi\n2️⃣ UPI: UPI chunne par QR code dikhta hai — ₹299 wale order par ₹299 ka QR, ₹259 wale par ₹259 ka. Kisi bhi UPI app (GPay, PhonePe, Paytm) se scan karke 5 minute ke timer ke andar payment karo aur “Maine Payment Kar Diya” dabao\n\nDhyaan do: site khud payment verify nahi karti — dukaan apne UPI app mein check karke hi payment confirm karti hai. Aur yaad rakho, main DRL Bot chat mein kabhi paise nahi maangta!";
+    }
+    /* Login dikkat */
+    if(has(t, ["login", "log in", "sign in", "signin", "account nahi", "account ban", "google se nahi", "password bhool", "log nahi", "login nahi"])){
+      return "👤 Login ke 4 tareeke hain — upar “Login” button dabao:\n\n• Email + password (naya hai to “Naya Account” wala tab)\n• Google se ek tap mein\n• GitHub se\n• Facebook se\n\nDikkat aa rahi ho to ye try karo:\n1️⃣ Google / GitHub / Facebook dabane par dusra page khulta hai — wahan apna account chuno, login hote hi wapas site par aa jaoge. Page beech mein band mat karo\n2️⃣ Browser mein cookies / site data allow rakho, bina iske social login ruk sakta hai\n3️⃣ Net slow ho to thoda ruko aur phir try karo\n4️⃣ Phir bhi na ho to email + password se login kar lo — wahi account, wahi orders\n\nOrder karne ke liye login zaroori hai — login hote hi Buy Now wala address form apne aap khul jata hai.";
+    }
+    /* Delivery */
+    if(has(t, ["deliver", "delivery", "shipping", "bhej", "kab milega", "kab aayega", "kitne din", "pickup", "dukaan se le", "ghar tak"])){
+      return "🚚 Delivery / saaman milne ki jaankari:\n\n• Order confirm hote hi tumhara order seedha dukaan ke paas online pahunch jata hai — kuch bhejne ki zaroorat nahi\n• Order ka status (Confirmed / Delivered) kabhi bhi My Orders mein dikhta hai\n• Dukaan par aakar saaman pick up bhi kar sakte ho — dukaan par perfume ki khushboo testing bilkul free hai!\n\nSite par koi alag delivery charge likha nahi hai — saara total order ke time hi saaf dikh jata hai, chhupa hua kuch nahi.";
+    }
+    /* Order kaise karein */
+    if(has(t, ["order kaise", "kaise order", "order karna", "kharid", "buy kaise", "order process", "order steps", "kaise kharidein", "kaise lein", "mangwana"])){
+      return "🛒 Order karna bahut aasan hai — 6 step:\n\n1️⃣ Product pasand karo — “Cart mein daalo” ya seedha “Buy Now” dabao\n2️⃣ Login karo (bina login order nahi hota) — email, Google, GitHub ya Facebook se\n3️⃣ Address form bharo — naam, phone number, pura pata, 6 ank ka PIN code aur landmark\n4️⃣ Payment mode chuno — Cash on Delivery (COD) ya UPI\n5️⃣ UPI ho to QR se payment karke aage badho\n6️⃣ “Order Confirm Karo” dabate hi Order ID milega 🎉 — status My Orders mein kabhi bhi dekho\n\nCancel 24 ghante ke andar aur return 5 din ke andar — dono My Orders se hi hote hain.";
+    }
+    /* Price / products */
+    if(has(t, ["daam", "price", "kitne ka", "kitne ki", "rate", "perfume hai", "watch hai", "toy hai", "kya kya milta", "products", "saaman kya", "sabse sasta", "offer", "discount", "chhoot"])){
+      return "🏷️ DRL Mart par teen category hain:\n\n• Perfume — 18 asli perfume (WILDPLAY, RONZILLE, Arome, SYNTORA, BRIT ACCENT), ₹259 / ₹299 se\n• Watches — boys aur men ke liye stylish analogue watches\n• Toys — bachon ke mazedaar khilone\n\nUpar search mein naam likhkar ya category chip dabakar saaman chhanta ja sakta hai, aur bolkar search ke liye mic 🎤 wala button bhi hai. Jo pasand aaye use ❤ “Meri Pasand” mein bhi rakh sakte ho!";
+    }
+    /* Dukaan ka time / pata */
+    if(has(t, ["dukaan kahan", "dukan kahan", "address kya", "kab khulti", "timing", "khulne ka time", "shop kahan"])){
+      return "🏪 Ye aapke apne mohalle ki dukaan ki hi site hai — jo saaman dukaan ki shelf par hai, wahi yahan list hai.\n\nSite par dukaan ke khulne ka time alag se likha nahi hai, isliye main galat jaankari nahi dunga. Ghar baithe order karna ho to site se online order kar do — order seedha dukaan ke paas pahunch jayega, aur dukaan par aakar perfume testing bhi free hai!";
+    }
+    /* Shukriya */
+    if(has(t, ["shukriya", "dhanyavad", "thank", "thanks", "bahut badhiya", "great", "mast"])){
+      return "Aapka swagat hai! 😊 Aur kuch jaanna ho — order, delivery, return, payment, login ya order status — bas puch lo, main DRL Bot yahin hoon. Happy shopping! 🛍️";
+    }
+    /* Salaam / greeting */
+    if(has(t, ["hello", "hii", "hi ", "hey", "namaste", "namaskar", "salaam", "hlo", "kaise ho", "kya haal"])){
+      return "Hello! 👋 Main DRL Bot hoon — DRL Mart ka customer care bot. Batao, kis baare mein jaanna hai?\n\n• Order kaise karein\n• Delivery kaise hogi\n• Return (5 din) aur cancel (24 ghante)\n• Payment — COD / UPI\n• Login mein dikkat\n• Mera order status\n\nNeeche ke button bhi daba sakte ho!";
+    }
+    /* Kaun ho / bot ho */
+    if(has(t, ["kaun ho", "tum kaun", "bot ho", "robot", "ai ho", "tumhara naam"])){
+      return "Main DRL Bot hoon 🤖 — DRL Mart ka apna customer care bot. Main ek automatic AI bot hoon, isliye mujhe neend bhi nahi aati aur main har waqt turant jawab deta hoon!\n\nMain site ke sawalon (order, delivery, return, payment, login, order status) ke jawab deta hoon. Main order nahi leta, paise nahi maangta aur koi personal jaankari nahi maangta.";
+    }
+    /* Samajh nahi aaya */
+    return "Maafi chaahta hoon, ye wala sawal main samajh nahi paya 🙏 — main DRL Bot hoon aur site ke in sawalon ke jawab sabse achhe deta hoon:\n\n• Order kaise karein?\n• Delivery kaise hogi?\n• Return (5 din) / cancel (24 ghante) kaise hoga?\n• Payment COD / UPI kaise hoga?\n• Login nahi ho raha to kya karu?\n• Mera order status kahan dekhu?\n\nApna sawal in shabdon mein phir likho, ya neeche ke button dabao!";
+  }
+
+  function ask(text){
+    var q = (text || "").trim();
+    if(!q || busy) return;
+    busy = true;
+    addMsg(q, "user");
+    input.value = "";
+    var typing = addMsg("DRL Bot likh raha hai…", "bot typing");
+    setTimeout(function(){
+      typing.remove();
+      addMsg(botAnswer(q), "bot");
+      busy = false;
+    }, 550);
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    ask(input.value);
+  });
+  chips.addEventListener("click", function(e){
+    var b = e.target.closest("[data-q]");
+    if(b) ask(b.getAttribute("data-q"));
   });
 })();
 </script>
