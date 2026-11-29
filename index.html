@@ -3033,12 +3033,16 @@ document.getElementById("loginForm").addEventListener("submit", function(e){
     }).catch(fail);
   }
 });
-/* ---------- Google / GitHub / Facebook se Login \u2014 Firebase Authentication (popup) ----------
-   Login hote hi customer ka naam aur email usi ke account se aata hai, aur wahi local
-   account/session lagta hai jo email login se lagta hai (Buy Now prefill, saved address,
-   My Orders sab same). Agar Firebase Console mein Google/GitHub/Facebook provider on nahi hai to
-   Firebase error deta hai \u2014 us case mein neeche saaf Hindi message dikhta hai. */
+/* ---------- Google / GitHub / Facebook se Login \u2014 Firebase Authentication (redirect) ----------
+   Button dabate hi browser provider ke login page par jata hai (popup nahi), aur login
+   hote hi wapas isi site par aa jata hai \u2014 phone par bhi ye tareeka safed loading
+   screen par atakata nahi. Login hote hi customer ka naam aur email usi ke account se
+   aata hai, aur wahi local account/session lagta hai jo email login se lagta hai
+   (Buy Now prefill, saved address, My Orders sab same). Agar Firebase Console mein
+   Google/GitHub/Facebook provider on nahi hai to Firebase error deta hai \u2014 us case
+   mein wapas aane par neeche saaf Hindi message dikhta hai. */
 var socialBusy = false;
+var SOCIAL_REDIRECT_KEY = "drlmart_social_redirect_v1";
 function socialShowMsg(text, ok){
   var m = document.getElementById("socialMsg");
   if(!m) return;
@@ -3049,14 +3053,17 @@ function socialErrorMessage(err, label){
   var code = (err && err.code) || "";
   if(code==="auth/operation-not-allowed") return "\u26A0\uFE0F " + label + " login abhi Firebase Console mein on nahi hai \u2014 Firebase Console \u2192 Authentication \u2192 Sign-in method mein '" + label + "' ko Enable karna hoga, tabhi ye button chalega. Tab tak email se login kar lo.";
   if(code==="auth/unauthorized-domain") return "\u26A0\uFE0F Is website ka domain Firebase mein authorized nahi hai \u2014 Firebase Console \u2192 Authentication \u2192 Settings \u2192 Authorized domains mein is site ka domain jodna hoga, tabhi " + label + " login chalega.";
-  if(code==="auth/popup-closed-by-user") return "\u274C Login wala popup band ho gaya \u2014 phir se " + label + " wala button dabao.";
+  if(code==="auth/redirect-cancelled-by-user") return "\u274C " + label + " login beech mein band ho gaya \u2014 phir se " + label + " wala button dabao.";
   if(code==="auth/account-exists-with-different-credential") return "\u274C Ye email kisi dusre login tareeke se pehle se juda hai \u2014 wahi tareeka use karo (dusra wala button ya email login).";
   if(code==="auth/network-request-failed") return "\u274C Internet connection mein dikkat hai \u2014 net check karke phir try karo.";
   return "\u274C " + label + " se login nahi ho paya \u2014 phir try karo.";
 }
+function socialLabel(kind){
+  return kind==="google" ? "Google" : (kind==="facebook" ? "Facebook" : "GitHub");
+}
 function socialLogin(kind){
   if(socialBusy) return;
-  var label = kind==="google" ? "Google" : (kind==="facebook" ? "Facebook" : "GitHub");
+  var label = socialLabel(kind);
   if(!fbAuth || !window.firebase || !firebase.auth){
     socialShowMsg("\u274C Firebase se connect nahi ho paya \u2014 internet check karke phir try karo, ya email se login kar lo.", false);
     return;
@@ -3071,55 +3078,61 @@ function socialLogin(kind){
   gBtn.disabled = true;
   hBtn.disabled = true;
   fBtn.disabled = true;
-  btn.textContent = "\u23F3 " + label + " se login ho raha hai\u2026";
-  function reset(){
+  btn.textContent = "\u23F3 " + label + " login page khul raha hai\u2026";
+  socialShowMsg("\u23F3 " + label + " ka login page khul raha hai \u2014 wahan apna account chuno, login hote hi tum wapas DRL Mart par aa jaoge.", true);
+  /* Redirect mein page badal jata hai, isliye provider aur pending order ki jaankari
+     yahin save kar lo \u2014 wapas aane par getRedirectResult wahan se utha lega */
+  try{
+    localStorage.setItem(SOCIAL_REDIRECT_KEY, JSON.stringify({kind:kind, pendingOrder:pendingOrderAfterLogin ? 1 : 0, ts:Date.now()}));
+  }catch(e){}
+  fbAuth.signInWithRedirect(provider).catch(function(err){
+    try{ localStorage.removeItem(SOCIAL_REDIRECT_KEY); }catch(e){}
     socialBusy = false;
     gBtn.disabled = false;
     hBtn.disabled = false;
     fBtn.disabled = false;
     btn.innerHTML = btnHTML;
-  }
-  fbAuth.signInWithPopup(provider).then(function(cred){
-    reset();
-    var r = upsertFbAccount(cred.user, kind, "");
-    completeAuthLogin(r.acc, r.isNew, label);
-  }).catch(function(err){
-    var code = (err && err.code) || "";
-    if(code==="auth/popup-blocked" || code==="auth/operation-not-supported-in-this-environment"){
-      /* Popup block hai (jaise app ke andar wali screen) \u2014 redirect wala tareeka try karo */
-      socialShowMsg("\u23F3 " + label + " login page khul raha hai\u2026", true);
-      fbAuth.signInWithRedirect(provider).catch(function(err2){
-        reset();
-        socialShowMsg(socialErrorMessage(err2, label), false);
-      });
-      return;
-    }
-    reset();
     socialShowMsg(socialErrorMessage(err, label), false);
   });
 }
 document.getElementById("googleLoginBtn").addEventListener("click", function(){ socialLogin("google"); });
 document.getElementById("githubLoginBtn").addEventListener("click", function(){ socialLogin("github"); });
 document.getElementById("facebookLoginBtn").addEventListener("click", function(){ socialLogin("facebook"); });
-/* Redirect wale login se wapas aane par result yahan milta hai \u2014 wahi local session lagta hai */
+/* Redirect wale login se wapas aane par result yahan milta hai \u2014 wahi local session lagta hai
+   jo email login se lagta hai, aur Buy Now se aaye hon to address form bhi apne aap khulta hai */
 if(fbAuth && fbAuth.getRedirectResult){
+  var savedRedirect = null;
+  try{
+    var rawRedirect = localStorage.getItem(SOCIAL_REDIRECT_KEY);
+    if(rawRedirect) savedRedirect = JSON.parse(rawRedirect);
+    localStorage.removeItem(SOCIAL_REDIRECT_KEY);
+  }catch(e){}
+  /* Bahut purana bacha hua marker ho to use ignore karo */
+  if(savedRedirect && savedRedirect.ts && (Date.now() - savedRedirect.ts) > 10*60*1000) savedRedirect = null;
   fbAuth.getRedirectResult().then(function(cred){
     if(cred && cred.user){
-      var via = "social";
+      var via = (savedRedirect && savedRedirect.kind) || "social";
       var provs = cred.user.providerData || [];
       for(var i=0;i<provs.length;i++){
         if(provs[i].providerId==="google.com") via = "google";
         if(provs[i].providerId==="github.com") via = "github";
         if(provs[i].providerId==="facebook.com") via = "facebook";
       }
+      if(savedRedirect && savedRedirect.pendingOrder) pendingOrderAfterLogin = true;
       var r = upsertFbAccount(cred.user, via, "");
-      try{ fbAuth.signOut(); }catch(e){}
-      setSession(accIdentity(r.acc));
-      updateLoginUI();
-      toast(r.isNew ? ("\uD83C\uDF89 Account ban gaya! Welcome, " + firstNameOf(r.acc.name) + "!") : ("\uD83D\uDC4B Welcome back, " + firstNameOf(r.acc.name) + "! Login ho gaya."));
+      var label = (via==="google" || via==="facebook" || via==="github") ? socialLabel(via) : "Social";
+      completeAuthLogin(r.acc, r.isNew, label);
+    } else if(savedRedirect){
+      /* Login page se bina login kiye wapas aa gaye */
+      openLogin();
+      socialShowMsg("\u274C " + socialLabel(savedRedirect.kind) + " login pura nahi hua \u2014 phir se button dabakar try karo.", false);
     }
   }).catch(function(err){
-    if(err) toast("\u274C Login nahi ho paya \u2014 phir try karo.");
+    if(err){
+      var kind2 = (savedRedirect && savedRedirect.kind) || "google";
+      openLogin();
+      socialShowMsg(socialErrorMessage(err, socialLabel(kind2)), false);
+    }
   });
 }
 
